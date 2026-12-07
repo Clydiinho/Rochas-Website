@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="100%" height="100%">
+  <rect width="1200" height="1600" fill="#E2D5C0"/>
+  <rect x="150" y="150" width="900" height="1300" fill="none" stroke="#43282A" stroke-opacity="0.15" stroke-width="2"/>
+  <text x="600" y="780" font-family="Bodoni Moda, serif" font-size="36" fill="#43282A" text-anchor="middle" letter-spacing="6">PROPERTY PORTRAIT</text>
+  <text x="600" y="830" font-family="Inter, sans-serif" font-size="14" fill="#43282A" fill-opacity="0.6" text-anchor="middle" letter-spacing="3">OSHAKATI · NAMIBIA</text>
+</svg>

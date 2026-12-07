@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 750" width="100%" height="100%">
+  <rect width="1000" height="750" fill="#E6DCC8"/>
+  <text x="500" y="360" font-family="Bodoni Moda, serif" font-size="28" fill="#43282A" text-anchor="middle" letter-spacing="4">GUEST ROOM DETAILS</text>
+  <text x="500" y="405" font-family="Inter, sans-serif" font-size="13" fill="#43282A" fill-opacity="0.6" text-anchor="middle" letter-spacing="2">PRIVATE BATHROOM &amp; AMENITIES</text>
+</svg>

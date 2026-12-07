@@ -1,0 +1,6 @@
+{
+  "name": "Rochas Hotel",
+  "description": "Rochas Hotel in Oshakati, Namibia. A contemporary Namibian hospitality destination offering en-suite accommodation, dining, swimming pool leisure, and conference facilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

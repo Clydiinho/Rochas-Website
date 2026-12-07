@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#322220"/>
+      <stop offset="50%" stop-color="#43282A"/>
+      <stop offset="100%" stop-color="#241C1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <g fill="none" stroke="#ECE3D1" stroke-opacity="0.15" stroke-width="1.5">
+    <path d="M0 540h1920M960 0v1080M320 0v1080M1600 0v1080"/>
+    <circle cx="960" cy="540" r="400"/>
+    <circle cx="960" cy="540" r="650"/>
+  </g>
+  <text x="960" y="520" font-family="Bodoni Moda, serif" font-size="42" fill="#ECE3D1" text-anchor="middle" letter-spacing="8">ROCHAS HOTEL</text>
+  <text x="960" y="580" font-family="Inter, sans-serif" font-size="16" fill="#E6DCC8" fill-opacity="0.7" text-anchor="middle" letter-spacing="4">HERO PHOTOGRAPH PLACEHOLDER (1920 x 1080)</text>
+</svg>

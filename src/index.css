@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Primary Natural Canvases */
+    --color-canvas: #EFE6D5;
+    --color-canvas-sand: #E5D7BF;
+    --color-canvas-light: #F6F0E4;
+
+    /* Ink & Dark Earth */
+    --color-ink: #381E22;
+    --color-ink-muted: rgba(56, 30, 34, 0.76);
+    --color-charcoal: #241C1B;
+
+    /* Cultural Heritage Accents (Pottery, Ondelela Textiles, Makalani Palm) */
+    --color-terracotta: #B85335;
+    --color-ondelela-rose: #9E3B4B;
+    --color-ochre: #C48B3B;
+
+    /* Structural Hairlines */
+    --color-hairline: rgba(56, 30, 34, 0.16);
+    --color-hairline-light: rgba(239, 230, 213, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Bodoni Moda', serif;
+  }
+}
+
+/* Subtle fixed fractal noise overlay (composited cleanly, pointer-events none) */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.34;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 60;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-terracotta);
+  border-radius: 3px;
+}
+
+/* Apple-style frosted glass pill approximation for web */
+.apple-glass-pill {
+  background: linear-gradient(135deg, rgba(246, 240, 228, 0.82), rgba(239, 230, 213, 0.68));
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 16px 40px rgba(56, 30, 34, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Dark Apple-style frosted glass card for Verified Details */
+.dark-apple-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 28, 27, 0.56),
+    rgba(22, 18, 19, 0.44)
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(239, 230, 213, 0.24);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-glass-pill {
+    background: rgba(239, 230, 213, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .dark-apple-glass {
+    background: rgba(36, 28, 27, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scroll-Driven ROCHAS Brand Reveal Hero */
+.rochas-reveal-runway {
+  --u: min(100vw / 1440, 100vh / 1080);
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 380vh;
+  height: 380dvh;
+  background-color: #F4EBDD;
+}
+
+.rochas-curtain-over {
+  position: relative;
+  z-index: 20;
+  margin-top: -100vh;
+  margin-top: -100dvh;
+  background-color: #EFE6D5;
+  box-shadow:
+    0 -24px 64px rgba(36, 28, 27, 0.24),
+    0 28px 72px rgba(20, 14, 13, 0.45);
+}
+
+.rochas-reveal-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #F4EBDD;
+}
+
+.rochas-frame-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.rochas-corner-ticks {
+  position: absolute;
+  inset: clamp(18px, 3.8vmin, 48px) clamp(18px, 4vw, 56px);
+  pointer-events: none;
+}
+
+.rochas-corner-tick {
+  position: absolute;
+  width: clamp(12px, 1.5vmin, 18px);
+  height: clamp(12px, 1.5vmin, 18px);
+}
+
+.rochas-corner-tick--tl {
+  top: 0;
+  left: 0;
+  border-top: 1px solid #D5B47A;
+  border-left: 1px solid #D5B47A;
+}
+
+.rochas-corner-tick--tr {
+  top: 0;
+  right: 0;
+  border-top: 1px solid #D5B47A;
+  border-right: 1px solid #D5B47A;
+}
+
+.rochas-corner-tick--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1px solid #D5B47A;
+  border-left: 1px solid #D5B47A;
+}
+
+.rochas-corner-tick--br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid #D5B47A;
+  border-right: 1px solid #D5B47A;
+}
+
+.rochas-word-anchor {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rochas-word-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, min(18vw, 48vh), 340px);
+  font-size: clamp(32px, min(18vw, 48dvh), 340px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: #29251F;
+  will-change: transform, opacity;
+}
+
+.rochas-letter-group {
+  display: inline-block;
+  line-height: 1;
+  will-change: transform;
+}
+
+/* Circular portal sized to Inter ExtraBold cap-height (~0.727em) and vertically centered with capital glyphs */
+.rochas-o-slot {
+  position: relative;
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.03em;
+  margin-right: 0.025em;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.rochas-o-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(157, 56, 43, 0.34);
+  box-shadow: inset 0 0 0 1px rgba(41, 37, 31, 0.16);
+  pointer-events: none;
+}
+
+.rochas-scroll-stem {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 3.2vh, 36px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.rochas-scroll-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #9D382B;
+}
+
+.rochas-scroll-line {
+  width: 1px;
+  height: clamp(22px, 3.2vh, 36px);
+  background: linear-gradient(to bottom, #9D382B, rgba(41, 37, 31, 0.15));
+  animation: rochasStemPulse 2.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes rochasStemPulse {
+  0%, 100% {
+    transform: scaleY(0.75);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.rochas-shared-hero-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: hidden;
+  clip-path: circle(0px at 38% 48%);
+  -webkit-clip-path: circle(0px at 38% 48%);
+  will-change: clip-path;
+  background-color: #241C1B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rochas-scroll-line {
+    animation: none;
+  }
+}
+
